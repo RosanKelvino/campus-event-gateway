@@ -65,6 +65,14 @@ jobs:
           severity: 'HIGH,CRITICAL'
           ignore-unfixed: true
           exit-code: '0'
+      - name: Show CVE Table (report only)
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: 'campus-event-gateway:${{ github.sha }}'
+          format: 'table'
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
+          exit-code: '0'
       - name: Enforce Gate - JSON Report + Fail on HIGH/CRITICAL
         uses: aquasecurity/trivy-action@0.35.0
         with:
