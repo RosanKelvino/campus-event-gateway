@@ -44,15 +44,6 @@ Trivy memakai skor CVSS v3.1: **HIGH** untuk skor 7.0 sampai 8.9, **CRITICAL** u
 | Pustaka Python | 9 | 8 | 1 |
 | **Gabungan** | **1.316** | **1.168** | **148** |
 
-Contoh CVE dari log Skenario B (isi dari log Anda sendiri, lihat SC-03 dan `docs/reports/`):
-
-| CVE | Paket | Severity | Jenis kerentanan |
-|---|---|---|---|
-| [ISI] | [ISI] | CRITICAL | [ISI] |
-| [ISI] | [ISI] | CRITICAL | [ISI] |
-| [ISI] | [ISI] | HIGH | [ISI] |
-
-**Penyebab.** Debian 10 sudah melewati masa dukungan (end of life), sehingga paket sistemnya tidak lagi menerima patch keamanan. Python 3.8.5 juga sudah usang. Kerentanan terakumulasi pada paket inti seperti pustaka C, OpenSSL, dan zlib.
 
 **Mitigasi melalui migrasi ke `python:3.12-slim`:**
 - Basis Debian yang masih didukung dan menerima patch.
@@ -124,19 +115,6 @@ Cabang `test/vulnerable-base-image` dengan `FROM python:3.8.5-buster`. Trivy men
 Cabang remediasi dibuat dari `main` (Dockerfile `python:3.12-slim` dan dependensi yang sudah diperbaiki). Ketiga gate hijau dan artefak `trivy-image-audit-artifacts` (`trivy-image-report.json` dan `.sarif`) terunggah.
 
 ![SC-04 Remediated passed](docs/screenshots/sc04-tahap3-remediated-passed.png)
-
-### SC-05: Studi kasus mandiri (custom rule Gitleaks & Semgrep)
-
-Latihan mandiri **belum dikerjakan** pada laporan ini.
-
-### Artefak laporan pemindaian
-
-| Berkas | Keterangan |
-|---|---|
-| `docs/reports/trivy-image-report-remediated.json` | Laporan JSON Trivy Image, kondisi hijau (setelah remediasi) |
-| `docs/reports/trivy-image-report-remediated.sarif` | Laporan SARIF kondisi yang sama |
-| `docs/reports/trivy-image-report-vulnerable.json` | Laporan JSON Trivy Image pada `python:3.8.5-buster` |
-| `docs/reports/trivy-image-report-vulnerable.sarif` | Laporan SARIF kondisi rentan |
 
 
 ---
