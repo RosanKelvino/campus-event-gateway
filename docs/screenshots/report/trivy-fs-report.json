@@ -1,0 +1,81 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.69.3"
+  },
+  "ReportID": "01a282aa-d546-70b1-b640-fb1672e07a84",
+  "CreatedAt": "2026-12-17T06:22:43.526046371Z",
+  "ArtifactID": "sha256:c8db0088b7aeccfffc45c1bb5014f35c4292e2399052d8c3ca83c1f81304d11d",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/RosanKelvino/campus-event-gateway",
+    "Commit": "4c764b8fef3ab16b51081aee9e4bf26ee7c885a0",
+    "CommitMsg": "Merge 77b3e213de60a3c639707274a6931bdefc240714 into 09be8cfdbdbe16eb2babd1e6be756d5c3cf78f0c",
+    "Author": "Rosan Kelvino \u003crosankelvino@gmail.com\u003e",
+    "Committer": "GitHub \u003cnoreply@github.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "requirements.txt",
+      "Class": "lang-pkgs",
+      "Type": "pip",
+      "Packages": [
+        {
+          "Name": "fastapi",
+          "Identifier": {
+            "PURL": "pkg:pypi/fastapi@0.168.1",
+            "UID": "16560923357ac711"
+          },
+          "Version": "0.168.1",
+          "Locations": [
+            {
+              "StartLine": 1,
+              "EndLine": 1
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "pydantic",
+          "Identifier": {
+            "PURL": "pkg:pypi/pydantic@2.14.4",
+            "UID": "950ebfaabc6273de"
+          },
+          "Version": "2.14.4",
+          "Locations": [
+            {
+              "StartLine": 3,
+              "EndLine": 3
+            }
+          ],
+          "AnalyzedBy": "pip"
+        },
+        {
+          "Name": "uvicorn",
+          "Identifier": {
+            "PURL": "pkg:pypi/uvicorn@0.58.00",
+            "UID": "bbc456e52a01b52"
+          },
+          "Version": "0.58.00",
+          "Locations": [
+            {
+              "StartLine": 2,
+              "EndLine": 2
+            }
+          ],
+          "AnalyzedBy": "pip"
+        }
+      ]
+    },
+    {
+      "Target": "Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 20,
+        "Failures": 0
+      }
+    }
+  ]
+}
